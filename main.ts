@@ -49,7 +49,7 @@ function P(src){
  };
  const un=()=>op('-')||op('+')?[3,ts[i++][5],un()]:prim();
  const pc=()=>{let a=un();while(op('%')){i++;a=[4,a]}return a};
- const cc='<=<>=';const pw=bin(pc,'^'),pr=bin(pw,'*/'),sm=bin(pr,'+-'),ct=bin(sm,'&'),cmp=bin(ct,cc);
+ const pw=bin(pc,'^'),pr=bin(pw,'*/'),sm=bin(pr,'+-'),ct=bin(sm,'&'),cmp=bin(ct,'<=<>=');
  return[cmp(),rf];
 }
 function wb(text){
@@ -101,7 +101,7 @@ function wb(text){
   return f;
  };
  const C=(f,l,h)=>(a,...r)=>{if(a.length<l||a.length>h)T(1);return f(a,...r)};
- const qr=n=>{const q=rc(n);if(!q)T(1);return q};
+ const qr=n=>rc(n)||T(1);
  const ia=n=>Math.trunc(U(ev(n)));
  const F={
   SUM:a=>J(nm(a).reduce((s,y)=>s+y,0)),
@@ -216,7 +216,7 @@ function wb(text){
   }
   return J(o==='+'?x+y:o==='-'?x-y:x*y);
  }
- const fm=v=>K(v)?Z[v.e]:typeof v=='boolean'?(v?'TRUE':'FALSE'):typeof v=='string'?JSON.stringify(v):v===null?'0':''+(v||0);
+ const fm=v=>K(v)?Z[v.e]:typeof v=='boolean'?(v?'TRUE':'FALSE'):typeof v=='string'?JSON.stringify(v):v===null?'0':v+'';
  return[...at.values()].filter(x=>x.f).map(x=>x.ref+'\t'+fm(get(x.c,x.r))+'\n').join('');
 }
 for(const id of D(I))M(O+'/'+id,{recursive:true}),W(O+'/'+id+'/values.txt',wb(R(I+'/'+id+'/workbook.txt','utf8')));
